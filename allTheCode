@@ -7,6 +7,14 @@ Public Class Form1
     Dim wrongSequence As PictureBox
     Dim randomWord As Button
     Dim pfc As New PrivateFontCollection
+    Dim secretWords(5) As String
+    Sub loadWords()
+        secretWords(0) = "xray"
+        secretWords(1) = "phlegm"
+        secretWords(2) = "You want the truth"
+        secretWords(3) = "bologna"
+        secretWords(4) = "To infinity and beyond"
+    End Sub
     Sub makeButton()
         randomWord = New Button
         randomWord.Width = 100
@@ -43,6 +51,7 @@ Public Class Form1
         makeTitle()
         makePicture()
         makeButton()
+        loadWords()
     End Sub
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         startUp()
