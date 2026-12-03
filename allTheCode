@@ -5,7 +5,27 @@ Imports System.Runtime.CompilerServices
 Public Class Form1
     Dim title As Label
     Dim wrongSequence As PictureBox
+    Dim randomWord As Button
     Dim pfc As New PrivateFontCollection
+    Sub makeButton()
+        randomWord = New Button
+        randomWord.Width = 100
+        randomWord.Height = 100
+        randomWord.Top = 400
+        randomWord.Left = 150
+        randomWord.Text = "New Word"
+        Me.Controls.Add(randomWord)
+    End Sub
+    Sub makePicture()
+        wrongSequence = New PictureBox
+        wrongSequence.Width = 100
+        wrongSequence.Height = 100
+        wrongSequence.Top = 100
+        wrongSequence.Left = 100
+        wrongSequence.Image = Image.FromFile("bird1.jpg")
+        wrongSequence.SizeMode = PictureBoxSizeMode.StretchImage
+        Me.Controls.Add(wrongSequence)
+    End Sub
     Sub makeTitle()
         title = New Label
         title.Top = 20
@@ -21,7 +41,8 @@ Public Class Form1
     End Sub
     Sub startUp()
         makeTitle()
-
+        makePicture()
+        makeButton()
     End Sub
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         startUp()
