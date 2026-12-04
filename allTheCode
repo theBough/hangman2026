@@ -1,13 +1,35 @@
 Imports Microsoft.VisualBasic.ApplicationServices
 Imports System.Drawing.Text
 Imports System.Runtime.CompilerServices
+Imports System.Security.AccessControl
 
 Public Class Form1
-    Dim title As Label
+#Region "Variables"
+    Dim title, blanks As Label
     Dim wrongSequence As PictureBox
     Dim randomWord As Button
     Dim pfc As New PrivateFontCollection
     Dim secretWords(5) As String
+    Dim ultimateSecretWord As String
+    Dim r As New Random
+#End Region
+#Region "Design"
+    Sub makeBlanks()
+        blanks = New Label
+        With blanks
+            .Top = 100
+            .Left = 20
+            .Height = 50
+            .Text = ultimateSecretWord
+        End With
+        Me.Controls.Add(blanks)
+    End Sub
+    Sub buttonHandler(sender As Object, e As EventArgs)
+        'This code executes when they press randomWord button
+        Dim randomNumber As Integer = r.Next(0, secretWords.Length - 1)
+        ultimateSecretWord = secretWords(randomNumber)
+        makeBlanks()
+    End Sub
     Sub loadWords()
         secretWords(0) = "xray"
         secretWords(1) = "phlegm"
@@ -23,6 +45,7 @@ Public Class Form1
         randomWord.Left = 150
         randomWord.Text = "New Word"
         Me.Controls.Add(randomWord)
+        AddHandler randomWord.Click, AddressOf buttonHandler
     End Sub
     Sub makePicture()
         wrongSequence = New PictureBox
@@ -53,6 +76,7 @@ Public Class Form1
         makeButton()
         loadWords()
     End Sub
+#End Region
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         startUp()
     End Sub
