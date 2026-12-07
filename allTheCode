@@ -5,6 +5,7 @@ Imports System.Security.AccessControl
 
 Public Class Form1
 #Region "Variables"
+    Dim blankSpaces As String
     Dim title, blanks As Label
     Dim wrongSequence As PictureBox
     Dim randomWord As Button
@@ -16,11 +17,14 @@ Public Class Form1
 #Region "Design"
     Sub makeBlanks()
         blanks = New Label
+        pfc.AddFontFile("Mogra-Regular.ttf")
         With blanks
-            .Top = 100
+            .Top = 300
             .Left = 20
             .Height = 50
-            .Text = ultimateSecretWord
+            .Text = blankSpaces
+            .Font = New Font(pfc.Families(0), 40)
+            .AutoSize = True
         End With
         Me.Controls.Add(blanks)
     End Sub
@@ -28,7 +32,12 @@ Public Class Form1
         'This code executes when they press randomWord button
         Dim randomNumber As Integer = r.Next(0, secretWords.Length - 1)
         ultimateSecretWord = secretWords(randomNumber)
+        For i As Integer = 0 To ultimateSecretWord.Length - 1
+
+            blankSpaces &= "-"
+        Next
         makeBlanks()
+        sender.hide()
     End Sub
     Sub loadWords()
         secretWords(0) = "xray"
@@ -79,5 +88,6 @@ Public Class Form1
 #End Region
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         startUp()
+        Me.Text = Char.IsLetter(" ")
     End Sub
 End Class
