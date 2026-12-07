@@ -33,8 +33,12 @@ Public Class Form1
         Dim randomNumber As Integer = r.Next(0, secretWords.Length - 1)
         ultimateSecretWord = secretWords(randomNumber)
         For i As Integer = 0 To ultimateSecretWord.Length - 1
+            If Char.IsLetter(ultimateSecretWord.Substring(i)) Then
+                blankSpaces &= "-"
+            Else
+                blankSpaces &= ultimateSecretWord.Substring(i)
+            End If
 
-            blankSpaces &= "-"
         Next
         makeBlanks()
         sender.hide()
