@@ -13,8 +13,13 @@ Public Class Form1
     Dim secretWords(5) As String
     Dim ultimateSecretWord As String
     Dim r As New Random
+    Dim wrongGuess As Integer = 0
 #End Region
 #Region "Design"
+    Sub guessHandler()
+        wrongGuess += 1
+        wrongSequence.Image = Image.FromFile("pictures\pic" & wrongGuess & ".png")
+    End Sub
     Sub makeBlanks()
         blanks = New Label
         pfc.AddFontFile("Mogra-Regular.ttf")
@@ -66,7 +71,7 @@ Public Class Form1
         guess.Left = 300
         guess.Text = "Guess a Letter"
         Me.Controls.Add(guess)
-
+        AddHandler guess.Click, AddressOf guessHandler
 
     End Sub
     Sub makePicture()
@@ -75,7 +80,7 @@ Public Class Form1
         wrongSequence.Height = 100
         wrongSequence.Top = 100
         wrongSequence.Left = 100
-        wrongSequence.Image = Image.FromFile("pictures\pic1.png")
+        wrongSequence.Image = Image.FromFile("pictures\pic0.png")
         wrongSequence.SizeMode = PictureBoxSizeMode.StretchImage
         Me.Controls.Add(wrongSequence)
     End Sub
