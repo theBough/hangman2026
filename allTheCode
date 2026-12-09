@@ -8,7 +8,7 @@ Public Class Form1
     Dim blankSpaces As String
     Dim title, blanks As Label
     Dim wrongSequence As PictureBox
-    Dim randomWord As Button
+    Dim randomWord, guess As Button
     Dim pfc As New PrivateFontCollection
     Dim secretWords(5) As String
     Dim ultimateSecretWord As String
@@ -59,6 +59,15 @@ Public Class Form1
         randomWord.Text = "New Word"
         Me.Controls.Add(randomWord)
         AddHandler randomWord.Click, AddressOf buttonHandler
+        guess = New Button
+        guess.Width = 100
+        guess.Height = 100
+        guess.Top = 400
+        guess.Left = 300
+        guess.Text = "Guess a Letter"
+        Me.Controls.Add(guess)
+
+
     End Sub
     Sub makePicture()
         wrongSequence = New PictureBox
@@ -66,7 +75,7 @@ Public Class Form1
         wrongSequence.Height = 100
         wrongSequence.Top = 100
         wrongSequence.Left = 100
-        wrongSequence.Image = Image.FromFile("bird1.jpg")
+        wrongSequence.Image = Image.FromFile("pictures\pic1.png")
         wrongSequence.SizeMode = PictureBoxSizeMode.StretchImage
         Me.Controls.Add(wrongSequence)
     End Sub
